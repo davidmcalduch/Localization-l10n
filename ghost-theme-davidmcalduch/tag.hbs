@@ -1,0 +1,52 @@
+{{!< default}}
+
+<header class="tag-header">
+    <div class="container">
+        {{#if tag.feature_image}}
+        <img class="tag-image" src="{{tag.feature_image}}" alt="{{tag.name}}">
+        {{/if}}
+        <h1 class="tag-title">{{tag.name}}</h1>
+        {{#if tag.description}}
+        <p class="tag-description">{{tag.description}}</p>
+        {{/if}}
+        <p class="tag-count">{{plural ../pagination.total empty="Sin articulos" singular="% articulo" plural="% articulos"}}</p>
+    </div>
+</header>
+
+<section class="tag-content">
+    <div class="container">
+        <div class="posts-grid">
+            {{#foreach posts}}
+            <article class="post-card">
+                {{#if feature_image}}
+                <a href="{{url}}" class="post-card-image-link">
+                    <img class="post-card-image" src="{{feature_image}}" alt="{{title}}" loading="lazy">
+                </a>
+                {{/if}}
+                <div class="post-card-content">
+                    <h2 class="post-card-title">
+                        <a href="{{url}}">{{title}}</a>
+                    </h2>
+                    <p class="post-card-excerpt">{{excerpt words="25"}}</p>
+                    <div class="post-card-meta">
+                        <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMM YYYY"}}</time>
+                    </div>
+                </div>
+            </article>
+            {{/foreach}}
+        </div>
+
+        {{!-- Pagination --}}
+        {{#if pagination.pages}}
+        <nav class="pagination">
+            {{#if pagination.prev}}
+            <a href="{{pagination.prev}}" class="pagination-prev">&larr; Anterior</a>
+            {{/if}}
+            <span class="pagination-info">Pagina {{pagination.page}} de {{pagination.pages}}</span>
+            {{#if pagination.next}}
+            <a href="{{pagination.next}}" class="pagination-next">Siguiente &rarr;</a>
+            {{/if}}
+        </nav>
+        {{/if}}
+    </div>
+</section>

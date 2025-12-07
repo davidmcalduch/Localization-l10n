@@ -1,0 +1,20 @@
+{{!< default}}
+
+{{#post}}
+<article class="page page-servicios {{post_class}}">
+    <header class="services-header">
+        <div class="container">
+            <h1 class="page-title">{{title}}</h1>
+            {{#if custom_excerpt}}
+            <p class="page-excerpt">{{custom_excerpt}}</p>
+            {{/if}}
+        </div>
+    </header>
+
+    <section class="services-content">
+        <div class="container">
+            {{content}}
+        </div>
+    </section>
+</article>
+{{/post}}

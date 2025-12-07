@@ -1,0 +1,199 @@
+{{!< default}}
+
+{{!-- Hero Section --}}
+<section class="hero-section">
+    <div class="hero-container">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                {{@custom.hero_title}}
+            </h1>
+            <p class="hero-subtitle">
+                {{@custom.hero_subtitle}}
+            </p>
+        </div>
+        <div class="hero-image">
+            {{#if @site.cover_image}}
+                <img src="{{@site.cover_image}}" alt="{{@site.title}}" loading="eager">
+            {{else}}
+                <img src="{{asset "images/hero-profile.jpg"}}" alt="David M Calduch" loading="eager">
+            {{/if}}
+        </div>
+    </div>
+</section>
+
+{{!-- Navigation Icons Section --}}
+<section class="nav-icons-section">
+    <div class="container">
+        <div class="nav-icons-grid">
+            <a href="/sobre-mi/" class="nav-icon-item">
+                <div class="nav-icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                </div>
+                <span class="nav-icon-label">Sobre mi</span>
+            </a>
+            <a href="/servicios/" class="nav-icon-item">
+                <div class="nav-icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <line x1="4" y1="21" x2="4" y2="14"/>
+                        <line x1="4" y1="10" x2="4" y2="3"/>
+                        <line x1="12" y1="21" x2="12" y2="12"/>
+                        <line x1="12" y1="8" x2="12" y2="3"/>
+                        <line x1="20" y1="21" x2="20" y2="16"/>
+                        <line x1="20" y1="12" x2="20" y2="3"/>
+                        <line x1="1" y1="14" x2="7" y2="14"/>
+                        <line x1="9" y1="8" x2="15" y2="8"/>
+                        <line x1="17" y1="16" x2="23" y2="16"/>
+                    </svg>
+                </div>
+                <span class="nav-icon-label">Servicios</span>
+            </a>
+            <a href="/blog/" class="nav-icon-item">
+                <div class="nav-icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="7" y1="7" x2="17" y2="7"/>
+                        <line x1="7" y1="11" x2="17" y2="11"/>
+                        <line x1="7" y1="15" x2="13" y2="15"/>
+                    </svg>
+                </div>
+                <span class="nav-icon-label">Blog</span>
+            </a>
+            <a href="/contacto/" class="nav-icon-item">
+                <div class="nav-icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="2" y="4" width="20" height="16" rx="2"/>
+                        <polyline points="22,6 12,13 2,6"/>
+                    </svg>
+                </div>
+                <span class="nav-icon-label">Contacto</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+{{!-- Metodologia HDIC Section --}}
+<section class="metodologia-section">
+    <div class="container">
+        <h2 class="section-title">Metodologia HDIC AI-Ready</h2>
+        <div class="metodologia-banner">
+            <div class="metodologia-left">
+                <div class="metodologia-icon">
+                    <svg viewBox="0 0 60 60" fill="none">
+                        <polygon points="30,5 55,20 55,50 30,65 5,50 5,20" stroke="currentColor" stroke-width="2" fill="none"/>
+                        <text x="30" y="38" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">HDIC</text>
+                    </svg>
+                </div>
+                <div class="metodologia-title-banner">
+                    <span class="metodologia-text-main">METODOLOGIA</span>
+                    <span class="metodologia-text-sub">HDIC AI-READY</span>
+                </div>
+            </div>
+            <div class="metodologia-right">
+                <div class="metodologia-bullet">
+                    <span class="bullet-dot"></span>
+                    <span class="bullet-text">Las 6 Fases de Transformacion HDIC</span>
+                </div>
+                <a href="/metodologia/" class="btn-metodologia">
+                    Empieza <span class="arrow">→</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{{!-- Experiencia y Eventos Section --}}
+<section class="eventos-section">
+    <div class="container">
+        <h2 class="section-title">Experiencia y Eventos</h2>
+        <div class="eventos-carousel">
+            <button class="carousel-btn carousel-btn-prev" aria-label="Anterior">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 18 9 12 15 6"/>
+                </svg>
+            </button>
+            <div class="carousel-track-container">
+                <div class="carousel-track">
+                    <div class="carousel-slide">
+                        <img src="{{asset "images/evento-tedx.jpg"}}" alt="TEDx Castellon" loading="lazy">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="{{asset "images/evento-conferencia.jpg"}}" alt="Conferencia" loading="lazy">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="{{asset "images/evento-harvard.jpg"}}" alt="Harvard Deusto Business Review" loading="lazy">
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-btn carousel-btn-next" aria-label="Siguiente">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+</section>
+
+{{!-- Impacto Real Section --}}
+<section class="impacto-section">
+    <div class="container">
+        <h2 class="section-title">Impacto Real en Organizaciones Lideres</h2>
+        <div class="logos-grid">
+            {{!-- Row 1 --}}
+            <div class="logo-item"><img src="{{asset "images/logos/microsoft.png"}}" alt="Microsoft" loading="lazy"></div>
+            <div class="logo-item"><img src="{{asset "images/logos/autodesk.png"}}" alt="Autodesk" loading="lazy"></div>
+            <div class="logo-item"><img src="{{asset "images/logos/ogilvy.png"}}" alt="Ogilvy" loading="lazy"></div>
+            <div class="logo-item"><img src="{{asset "images/logos/amazon.png"}}" alt="Amazon" loading="lazy"></div>
+            <div class="logo-item"><img src="{{asset "images/logos/fedex.png"}}" alt="FedEx" loading="lazy"></div>
+            <div class="logo-item"><img src="{{asset "images/logos/oracle.png"}}" alt="Oracle" loading="lazy"></div>
+            <div class="logo-item"><img src="{{asset "images/logos/symantec.png"}}" alt="Symantec" loading="lazy"></div>
+            <div class="logo-item"><img src="{{asset "images/logos/mars.png"}}" alt="Mars" loading="lazy"></div>
+            {{!-- Row 2 --}}
+            <div class="logo-item"><img src="{{asset "images/logos/mapfre.png"}}" alt="Mapfre" loading="lazy"></div>
+            <div class="logo-item"><img src="{{asset "images/logos/merck.png"}}" alt="Merck" loading="lazy"></div>
+            <div class="logo-item"><img src="{{asset "images/logos/wurth.png"}}" alt="Wurth" loading="lazy"></div>
+            <div class="logo-item"><img src="{{asset "images/logos/pwc.png"}}" alt="PwC" loading="lazy"></div>
+            <div class="logo-item"><img src="{{asset "images/logos/dnv.png"}}" alt="DNV" loading="lazy"></div>
+            <div class="logo-item"><img src="{{asset "images/logos/desic.png"}}" alt="DESIC" loading="lazy"></div>
+            <div class="logo-item"><img src="{{asset "images/logos/techedge.png"}}" alt="Techedge" loading="lazy"></div>
+            <div class="logo-item"><img src="{{asset "images/logos/boiron.png"}}" alt="Boiron" loading="lazy"></div>
+            {{!-- Row 3 --}}
+            <div class="logo-item"><img src="{{asset "images/logos/accenture.png"}}" alt="Accenture" loading="lazy"></div>
+            <div class="logo-item"><img src="{{asset "images/logos/levantina.png"}}" alt="Levantina" loading="lazy"></div>
+            <div class="logo-item"><img src="{{asset "images/logos/bac.png"}}" alt="BAC" loading="lazy"></div>
+            <div class="logo-item"><img src="{{asset "images/logos/voss.png"}}" alt="VOSS" loading="lazy"></div>
+            <div class="logo-item"><img src="{{asset "images/logos/uni.png"}}" alt="UNI" loading="lazy"></div>
+            <div class="logo-item"><img src="{{asset "images/logos/seur.png"}}" alt="SEUR" loading="lazy"></div>
+            <div class="logo-item"><img src="{{asset "images/logos/techhub.png"}}" alt="TechHub" loading="lazy"></div>
+            <div class="logo-item"><img src="{{asset "images/logos/tbmix.png"}}" alt="TBMix" loading="lazy"></div>
+        </div>
+    </div>
+</section>
+
+{{!-- Blog Posts Section (Optional - shows latest posts) --}}
+{{#if @site.posts_per_page}}
+<section class="blog-preview-section">
+    <div class="container">
+        <h2 class="section-title">Ultimos Articulos</h2>
+        <div class="posts-grid">
+            {{#foreach posts limit="3"}}
+            <article class="post-card">
+                {{#if feature_image}}
+                <a href="{{url}}" class="post-card-image-link">
+                    <img class="post-card-image" src="{{feature_image}}" alt="{{title}}" loading="lazy">
+                </a>
+                {{/if}}
+                <div class="post-card-content">
+                    <h3 class="post-card-title">
+                        <a href="{{url}}">{{title}}</a>
+                    </h3>
+                    <p class="post-card-excerpt">{{excerpt words="20"}}</p>
+                </div>
+            </article>
+            {{/foreach}}
+        </div>
+    </div>
+</section>
+{{/if}}

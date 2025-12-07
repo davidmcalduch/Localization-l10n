@@ -1,0 +1,16 @@
+{{!< default}}
+
+<section class="error-page">
+    <div class="container">
+        <h1 class="error-code">{{statusCode}}</h1>
+        <h2 class="error-message">{{message}}</h2>
+        <p class="error-description">
+            {{#is statusCode "404"}}
+            La pagina que buscas no existe o ha sido movida.
+            {{else}}
+            Ha ocurrido un error inesperado.
+            {{/is}}
+        </p>
+        <a href="{{@site.url}}" class="btn-primary">Volver al inicio</a>
+    </div>
+</section>

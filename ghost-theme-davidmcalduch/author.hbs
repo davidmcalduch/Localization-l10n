@@ -1,0 +1,60 @@
+{{!< default}}
+
+<header class="author-header">
+    <div class="container">
+        {{#if author.profile_image}}
+        <img class="author-avatar-large" src="{{author.profile_image}}" alt="{{author.name}}">
+        {{/if}}
+        <h1 class="author-name">{{author.name}}</h1>
+        {{#if author.bio}}
+        <p class="author-bio">{{author.bio}}</p>
+        {{/if}}
+        <div class="author-meta">
+            {{#if author.location}}
+            <span class="author-location">{{author.location}}</span>
+            {{/if}}
+            {{#if author.website}}
+            <a href="{{author.website}}" class="author-website" target="_blank" rel="noopener">Sitio web</a>
+            {{/if}}
+        </div>
+        <p class="author-post-count">{{plural ../pagination.total empty="Sin articulos" singular="% articulo" plural="% articulos"}}</p>
+    </div>
+</header>
+
+<section class="author-content">
+    <div class="container">
+        <div class="posts-grid">
+            {{#foreach posts}}
+            <article class="post-card">
+                {{#if feature_image}}
+                <a href="{{url}}" class="post-card-image-link">
+                    <img class="post-card-image" src="{{feature_image}}" alt="{{title}}" loading="lazy">
+                </a>
+                {{/if}}
+                <div class="post-card-content">
+                    <h2 class="post-card-title">
+                        <a href="{{url}}">{{title}}</a>
+                    </h2>
+                    <p class="post-card-excerpt">{{excerpt words="25"}}</p>
+                    <div class="post-card-meta">
+                        <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMM YYYY"}}</time>
+                    </div>
+                </div>
+            </article>
+            {{/foreach}}
+        </div>
+
+        {{!-- Pagination --}}
+        {{#if pagination.pages}}
+        <nav class="pagination">
+            {{#if pagination.prev}}
+            <a href="{{pagination.prev}}" class="pagination-prev">&larr; Anterior</a>
+            {{/if}}
+            <span class="pagination-info">Pagina {{pagination.page}} de {{pagination.pages}}</span>
+            {{#if pagination.next}}
+            <a href="{{pagination.next}}" class="pagination-next">Siguiente &rarr;</a>
+            {{/if}}
+        </nav>
+        {{/if}}
+    </div>
+</section>

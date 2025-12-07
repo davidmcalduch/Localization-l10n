@@ -1,0 +1,42 @@
+{{!< default}}
+
+{{#post}}
+<article class="page page-sobre-mi {{post_class}}">
+    {{!-- Hero Section --}}
+    <section class="about-hero">
+        <div class="container">
+            <div class="about-hero-grid">
+                <div class="about-hero-content">
+                    <h1 class="about-title">{{title}}</h1>
+                    {{#if custom_excerpt}}
+                    <p class="about-subtitle">{{custom_excerpt}}</p>
+                    {{/if}}
+                </div>
+                {{#if feature_image}}
+                <div class="about-hero-image">
+                    <img src="{{feature_image}}" alt="{{title}}">
+                </div>
+                {{/if}}
+            </div>
+        </div>
+    </section>
+
+    {{!-- Content --}}
+    <section class="about-content">
+        <div class="container container-narrow">
+            {{content}}
+        </div>
+    </section>
+
+    {{!-- CTA Section --}}
+    <section class="about-cta">
+        <div class="container">
+            <div class="cta-box">
+                <h2>Trabajemos juntos</h2>
+                <p>Si buscas transformar tu organizacion con una gobernanza de IA humanizada, hablemos.</p>
+                <a href="/contacto/" class="btn-primary">Contactar</a>
+            </div>
+        </div>
+    </section>
+</article>
+{{/post}}
